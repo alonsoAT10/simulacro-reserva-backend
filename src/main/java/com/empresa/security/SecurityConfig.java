@@ -52,7 +52,8 @@ public class SecurityConfig   {
     	.exceptionHandling(exp -> exp.authenticationEntryPoint(jwtEntryPoint))
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
-        		auth -> auth.requestMatchers("/api/auth/**").permitAll()
+        		auth -> auth.requestMatchers("/", "/login", "/alonso", "/index.html", "/*.js", "/*.css", "/*.ico", "/*.woff2", "/assets/**").permitAll()
+        .requestMatchers("/api/auth/**").permitAll()
         					.requestMatchers("/api/dataCatalogo/**").permitAll()
         					.requestMatchers("/api/usuario/**").permitAll()
         					.requestMatchers("/url/estancia/**").permitAll()
