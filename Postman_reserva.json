@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Mauricio Alonso Armas - reserva",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8091"
+    }
+  ],
+  "item": [
+    {
+      "name": "Combo listaHuespedes",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/util/listaHuespedes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "util",
+            "listaHuespedes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Combo listaHabitaciones",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/util/listaHabitaciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "util",
+            "listaHabitaciones"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Combo listaEstadoReserva",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/util/listaEstadoReserva",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "util",
+            "listaEstadoReserva"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Registrar reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"huesped\": {\n    \"idHuesped\": 1\n  },\n  \"habitacion\": {\n    \"idHabitacion\": 1\n  },\n  \"estadoReserva\": {\n    \"idDataCatalogo\": 7\n  },\n  \"fechaEntrada\": \"2027-01-10\",\n  \"fechaSalida\": \"2027-01-12\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/url/reserva",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "reserva"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consulta por ambos campos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/url/reserva/consulta?a=1&b=7",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "reserva",
+            "consulta"
+          ],
+          "query": [
+            {
+              "key": "a",
+              "value": "1"
+            },
+            {
+              "key": "b",
+              "value": "7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Reporte por estado",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/url/reserva/reporte",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "url",
+            "reserva",
+            "reporte"
+          ]
+        }
+      }
+    }
+  ]
+}
